@@ -10,7 +10,9 @@ allowed-tools: Read, Edit, Write, Grep, Glob, Bash
 
 `todo.md` at the repo root is the backlog. `[ ]` is open and `[x]` is done. Done items stay in the file as a record.
 
-Arguments, if any, name which items to take (a number, a keyword, "all"). With no arguments, take the **topmost `[ ]` item** and keep going down the list. If a later item is a prerequisite for an earlier one, do it first and say so in its commit body.
+A list line with no checkbox (`- item`) is open too. Before the first item, add `[ ]` to every such line, so that each item can be ticked. Commit that change with the first item.
+
+Arguments, if any, name which items to take (a number, a keyword, "all"). With no arguments, take the **topmost open item** and keep going down the list. If a later item is a prerequisite for an earlier one, do it first and say so in its commit body.
 
 ## One item = one commit
 
