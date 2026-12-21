@@ -5,7 +5,7 @@ A Claude Code plugin that makes Claude develop like Christian Grail, in every pr
 | Skill | What it does |
 | --- | --- |
 | `develop-like-christian-grail` | How he develops: files under 300 lines, 90%+ test coverage, simple words, no brand names, who tests what, changelog and commits. |
-| `todo` | Works items off `todo.md`, one commit per item. Run it with `/grailskill:todo`. |
+| `todo` | Works items off `todo.md`, one subagent and one commit per item. Run it with `/grailskill:todo`. |
 
 ## Install
 

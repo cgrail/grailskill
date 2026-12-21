@@ -1,7 +1,7 @@
 ---
 name: todo
 description: Work items off todo.md, one at a time, with one commit per finished item. Use when asked to work on the todos, to do the next todo, or when handed a todo item by name.
-allowed-tools: Read, Edit, Write, Grep, Glob, Bash
+allowed-tools: Read, Edit, Write, Grep, Glob, Bash, Agent
 ---
 
 ## The list
@@ -14,9 +14,22 @@ A list line with no checkbox (`- item`) is open too. Before the first item, add 
 
 Arguments, if any, name which items to take (a number, a keyword, "all"). With no arguments, take the **topmost open item** and keep going down the list. If a later item is a prerequisite for an earlier one, do it first and say so in its commit body.
 
+## One item = one subagent
+
+Your context stays clean: you pick the items, dispatch them and report. The subagent reads the code and does the work.
+
+For each item, start one fresh general-purpose subagent (not a fork, which inherits your context). Wait for it to finish before you start the next one, because all items share one working tree and `todo.md`. Its prompt contains:
+
+- the item, word for word, and anything the user said about it
+- if you moved the item forward as a prerequisite, that fact, for the commit body
+- the instruction to read `${CLAUDE_SKILL_DIR}/SKILL.md` and do the steps under "One item = one commit" itself, for this item only
+- the instruction to return only the commit hash and the three points under "Reporting". If the item needs a decision from the user, it undoes its own edits and returns the question instead.
+
+When it returns a commit, check that the commit exists, the item is ticked and the working tree has no leftovers from the item. If not, send the same subagent back to finish.
+
 ## One item = one commit
 
-For each item, in order:
+The subagent does these steps in order:
 
 1. **Read the item as a bug report, not a spec.** Most entries are one line of the user's shorthand. Find the actual code before deciding what the fix is: the symptom is usually a small piece of a shared code path.
 2. **Locate it.** The project's CLAUDE.md maps the folders. Follow the change through every layer and platform it touches. Where two builds mirror each other, both change in the same commit.
@@ -28,10 +41,10 @@ For each item, in order:
 
 ## Reporting
 
-After each commit, tell the user in two or three lines:
+After each subagent returns, tell the user in two or three lines:
 
 - what the item turned out to be
 - what changed
 - **what to check by hand**: the device and browser checks you left to them
 
-Then start the next item without asking. Stop only when the list is empty, when an item needs a decision only the user can make, or when you run out of room.
+Then start the next subagent without asking. Stop only when the list is empty, when an item needs a decision only the user can make, or when you run out of room.
