@@ -15,3 +15,5 @@ A Claude Code plugin that makes Claude develop like Christian Grail, in every pr
 ```
 
 A project's own `CLAUDE.md` wins where it says otherwise, so it only needs what is special about that project.
+
+Test
